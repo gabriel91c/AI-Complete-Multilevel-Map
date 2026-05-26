@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Complete Multilevel Map</title>
+  <meta
+    name="description"
+    content="A pixel-art AI world map with sublevels, travel, videos, and popup lessons."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Oxanium:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <p class="eyebrow">Vanilla HTML + CSS + JavaScript</p>
+        <h1>AI Complete Multilevel Map</h1>
+        <p class="intro-copy">
+          Harta foloseste fundaluri pixel-art, travel intre scene si popup-uri explicative pentru
+          fiecare nivel AI.
+        </p>
+      </div>
+
+      <div class="progress-strip">
+        <article class="stat-card">
+          <span>Current level</span>
+          <strong id="current-level-number">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Total levels</span>
+          <strong id="total-levels">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Completed</span>
+          <strong id="completed-levels">0</strong>
+        </article>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="map-card" id="world-card">
+        <div class="map-header">
+          <div>
+            <h2>World Map</h2>
+          </div>
+          <div class="map-actions">
+            <button id="prev-level" class="ghost-button" type="button">Previous level</button>
+            <button id="next-level" class="ghost-button" type="button">Next level</button>
+            <button id="reset-route" class="ghost-button" type="button">Reset to start</button>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene" id="map-scene" aria-label="AI level map">
+            <img class="map-background" src="assets/MapBackground.png" alt="Pixel-art map background">
+            <button id="travel-scene-button" class="scene-action-button is-hidden" type="button">Travel</button>
+            <div class="pins-layer" id="pins-layer"></div>
+            <img id="player-sprite" class="player-sprite" src="assets/StandBy.png" alt="Map character">
+            <div class="map-hud">
+              <span id="status-pill" class="status-pill">Idle at level 0</span>
+              <span class="status-hint">Click a flag to move the character</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card level-scene-card is-hidden" id="level-zero-card">
+        <div class="map-header">
+          <div>
+            <p class="section-kicker">Level 0</p>
+            <h2>AI inside Computer Science</h2>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene sublevel-scene" id="level-zero-scene" aria-label="Level zero travel scene">
+            <img class="map-background" src="assets/Level_0.png" alt="Level zero pixel-art background">
+            <button id="level-zero-show" class="scene-action-button is-hidden" type="button">Show</button>
+            <button id="level-zero-flag" class="level-pin level-zero-pin level-zero-flag" type="button" aria-label="Level 0 flag">
+              <img src="assets/Flag.png" alt="" class="flag-art">
+              <span class="pin-badge">0</span>
+              <span class="pin-label">AI + CS</span>
+              <span class="pin-state">Flag 0</span>
+            </button>
+            <button id="level-zero-exit" class="level-pin level-zero-pin level-zero-exit" type="button" aria-label="Return to whole map">
+              <img src="assets/portal_back.png" alt="" class="flag-art portal-art">
+              <span class="pin-badge">Home</span>
+              <span class="pin-label">Whole Map</span>
+              <span class="pin-state">Return</span>
+            </button>
+            <img id="level-zero-player" class="player-sprite sublevel-player" src="assets/StandBy.png" alt="Level zero character">
+            <div class="map-hud">
+              <span id="level-zero-status" class="status-pill">Travel to Flag 0 in progress</span>
+              <span class="status-hint">Reach Flag 0 and then Show will appear</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card level-scene-card is-hidden" id="level-one-card">
+        <div class="map-header">
+          <div>
+            <p class="section-kicker">Level 1</p>
+            <h2>The Pattern Forest</h2>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene sublevel-scene" id="level-one-scene" aria-label="Level one travel scene">
+            <img class="map-background" src="assets/Level1.png" alt="Level one pixel-art background">
+            <button id="level-one-show" class="scene-action-button is-hidden" type="button">Show</button>
+            <div class="pins-layer" id="level-one-pins"></div>
+            <img id="level-one-player" class="player-sprite sublevel-player" src="assets/StandBy.png" alt="Level one character">
+            <div class="map-hud">
+              <span id="level-one-status" class="status-pill">Travel to Flag 1 in progress</span>
+              <span class="status-hint">Click the next flag to advance, then use Show for the popup</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card level-scene-card is-hidden" id="level-two-card">
+        <div class="map-header">
+          <div>
+            <p class="section-kicker">Level 2</p>
+            <h2>The Theory Trail</h2>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene sublevel-scene" id="level-two-scene" aria-label="Level two travel scene">
+            <img class="map-background" src="assets/Level2.png" alt="Level two pixel-art background">
+            <button id="level-two-show" class="scene-action-button is-hidden" type="button">Show</button>
+            <button id="level-two-exit" class="scene-action-button scene-secondary-button is-hidden" type="button">Whole Map</button>
+            <div class="pins-layer" id="level-two-pins"></div>
+            <img id="level-two-player" class="player-sprite sublevel-player" src="assets/StandBy.png" alt="Level two character">
+            <div class="map-hud">
+              <span id="level-two-status" class="status-pill">Travel to Flag 1 in progress</span>
+              <span class="status-hint">Fiecare flag deschide partea teoretica din spatele AI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card level-scene-card is-hidden" id="level-three-card">
+        <div class="map-header">
+          <div>
+            <p class="section-kicker">Level 3</p>
+            <h2>The Experiment Route</h2>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene sublevel-scene" id="level-three-scene" aria-label="Level three travel scene">
+            <img class="map-background" src="assets/Level3.png" alt="Level three pixel-art background">
+            <button id="level-three-show" class="scene-action-button is-hidden" type="button">Show</button>
+            <div class="pins-layer" id="level-three-pins"></div>
+            <img id="level-three-player" class="player-sprite sublevel-player" src="assets/StandBy.png" alt="Level three character">
+            <div class="map-hud">
+              <span id="level-three-status" class="status-pill">Travel to Flag 1 in progress</span>
+              <span class="status-hint">Aici intri in partea de experimente si evaluare AI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card level-scene-card is-hidden" id="level-four-card">
+        <div class="map-header">
+          <div>
+            <p class="section-kicker">Level 4</p>
+            <h2>The Design Path</h2>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene sublevel-scene" id="level-four-scene" aria-label="Level four travel scene">
+            <img class="map-background" src="assets/Level4.png" alt="Level four pixel-art background">
+            <button id="level-four-show" class="scene-action-button is-hidden" type="button">Show</button>
+            <div class="pins-layer" id="level-four-pins"></div>
+            <img id="level-four-player" class="player-sprite sublevel-player" src="assets/StandBy.png" alt="Level four character">
+            <div class="map-hud">
+              <span id="level-four-status" class="status-pill">Travel to Flag 1 in progress</span>
+              <span class="status-hint">Aici inveti cum se proiecteaza produse si sisteme AI pentru oameni</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card level-scene-card is-hidden" id="level-five-card">
+        <div class="map-header">
+          <div>
+            <p class="section-kicker">Level 5</p>
+            <h2>The Connection Network</h2>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene sublevel-scene level-five-scene" id="level-five-scene" aria-label="Level five travel scene">
+            <img class="map-background" src="assets/Level5.png" alt="Level five pixel-art background">
+            <button id="level-five-show" class="scene-action-button is-hidden" type="button">Show</button>
+            <div class="pins-layer" id="level-five-pins"></div>
+            <img id="level-five-player" class="player-sprite sublevel-player" src="assets/StandBy.png" alt="Level five character">
+            <div class="map-hud">
+              <span id="level-five-status" class="status-pill">Travel to Flag 1 in progress</span>
+              <span class="status-hint">Aici vezi cum se leaga AI de celelalte zone importante din Computer Science</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card level-scene-card is-hidden" id="level-six-card">
+        <div class="map-header">
+          <div>
+            <p class="section-kicker">Level 6</p>
+            <h2>The Museum Hub</h2>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene sublevel-scene" id="level-six-scene" aria-label="Level six museum hub">
+            <img class="map-background" src="assets/Level6.png" alt="Level six pixel-art background">
+            <button id="level-six-enter-button" class="scene-action-button is-hidden" type="button">Teleport to Museum</button>
+            <button id="level-six-world-return" class="level-pin level-six-return" type="button" aria-label="Return to whole map">
+              <img src="assets/portal_back.png" alt="" class="flag-art portal-art">
+              <span class="pin-badge">Back</span>
+              <span class="pin-label">Whole Map</span>
+              <span class="pin-state">Return</span>
+            </button>
+            <button id="level-six-museum-entry" class="hub-hotspot museum-hotspot" type="button" aria-label="Open museum level">
+              <img src="assets/portal-museum.png" alt="" class="hub-art museum-portal-art">
+              <span class="hub-label">Museum Portal</span>
+            </button>
+            <button id="level-six-venues-entry" class="hub-hotspot venues-hotspot" type="button" aria-label="Open conferences and books level">
+              <img src="assets/Venues.png" alt="" class="hub-art venues-guide-art">
+              <span class="hub-label">Conferences & Books</span>
+            </button>
+            <img id="level-six-player" class="player-sprite sublevel-player" src="assets/StandBy.png" alt="Level six character">
+            <div class="map-hud">
+              <span id="level-six-status" class="status-pill">Choose the museum or the guide below</span>
+              <span class="status-hint">The portal enters the museum, and the guide leads to conferences and important books</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card level-scene-card is-hidden" id="level-six-museum-card">
+        <div class="map-header">
+          <div>
+            <p class="section-kicker">Level 6A</p>
+            <h2>Inside the Museum</h2>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene sublevel-scene" id="level-six-museum-scene" aria-label="Museum level scene">
+            <img class="map-background" src="assets/museum-level.png" alt="Museum level background">
+            <button id="level-six-museum-exit-button" class="scene-action-button is-hidden" type="button">Return to Museum Hub</button>
+            <button id="level-six-museum-return" class="level-pin level-six-museum-return" type="button" aria-label="Return to museum hub">
+              <img src="assets/portal-museum.png" alt="" class="museum-scene-portal-art">
+              <span class="pin-badge">Back</span>
+              <span class="pin-label">Museum Hub</span>
+              <span class="pin-state">Return</span>
+            </button>
+            <div class="pins-layer" id="level-six-museum-pins"></div>
+            <img id="level-six-museum-player" class="player-sprite sublevel-player" src="assets/StandBy.png" alt="Museum character">
+            <div class="map-hud">
+              <span id="level-six-museum-status" class="status-pill">Choose a statue to see its contribution to AI</span>
+              <span class="status-hint">When the character reaches a statue, the information about that person opens automatically</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card level-scene-card is-hidden" id="level-six-venues-card">
+        <div class="map-header">
+          <div>
+            <p class="section-kicker">Level 6B</p>
+            <h2>Conferences and Important Books</h2>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene sublevel-scene" id="level-six-venues-scene" aria-label="Library level scene">
+            <img class="map-background" src="assets/library_level.png" alt="Library level background">
+            <button id="level-six-venues-exit-button" class="scene-action-button is-hidden" type="button">Return to Level 6 Hub</button>
+            <button id="level-six-venues-back" class="level-pin level-six-venues-return" type="button" aria-label="Return to level 6 hub">
+              <img src="assets/Venues.png" alt="" class="venues-return-art">
+              <span class="pin-badge">Back</span>
+              <span class="pin-label">Level 6 Hub</span>
+              <span class="pin-state">Return</span>
+            </button>
+            <div class="pins-layer" id="level-six-venues-pins"></div>
+            <img id="level-six-venues-player" class="player-sprite sublevel-player" src="assets/StandBy.png" alt="Library character">
+            <div class="map-hud">
+              <span id="level-six-venues-status" class="status-pill">Choose a book or a video player</span>
+              <span class="status-hint">There are 5 books at the top and 5 video players at the bottom</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card level-scene-card is-hidden" id="level-eight-card">
+        <div class="map-header">
+          <div>
+            <p class="section-kicker">Level 7</p>
+            <h2>The Problem Route</h2>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene sublevel-scene" id="level-eight-scene" aria-label="Level seven travel scene">
+            <img class="map-background" src="assets/Level7.png" alt="Level seven pixel-art background">
+            <button id="level-eight-show" class="scene-action-button is-hidden" type="button">Show</button>
+            <div class="pins-layer" id="level-eight-pins"></div>
+            <img id="level-eight-player" class="player-sprite sublevel-player" src="assets/StandBy.png" alt="Level seven character">
+            <div class="map-hud">
+              <span id="level-eight-status" class="status-pill">Travel to Flag 1 in progress</span>
+              <span class="status-hint">Parcurgi problemele importante din AI, apoi marile probleme deschise ale domeniului</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-card level-scene-card is-hidden" id="level-global-card">
+        <div class="map-header">
+          <div>
+            <p class="section-kicker">Level 8</p>
+            <h2>Global and Local Dimension</h2>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <div class="map-scene sublevel-scene" id="level-global-scene" aria-label="Level eight global and local dimension scene">
+            <img class="map-background" src="assets/Level_8.png" alt="Level eight pixel-art background">
+            <button id="level-global-show" class="scene-action-button is-hidden" type="button">Show</button>
+            <div class="pins-layer" id="level-global-pins"></div>
+            <img id="level-global-player" class="player-sprite sublevel-player" src="assets/StandBy.png" alt="Level eight character">
+            <div class="map-hud">
+              <span id="level-global-status" class="status-pill">Travel to Flag 1 in progress</span>
+              <span class="status-hint">Doua opriri: ecosistemul global AI si conexiunea locala @ UVT, apoi portalul de intoarcere</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="info-panel" id="world-info-panel">
+        <section class="panel-card spotlight-card">
+          <p class="section-kicker">Selected level</p>
+          <h2 id="level-title">Level 0</h2>
+          <p id="level-subtitle" class="level-subtitle"></p>
+          <p id="level-description" class="level-description"></p>
+          <div class="meta-row">
+            <span id="level-topic" class="topic-pill">AI</span>
+            <span id="level-state" class="state-pill">Current</span>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-heading">
+            <h3>What you learn here</h3>
+            <span id="level-order" class="muted-pill">0 / 8</span>
+          </div>
+          <ul id="level-points" class="detail-list"></ul>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-heading">
+            <h3>Level list</h3>
+            <span class="muted-pill">Full route</span>
+          </div>
+          <div id="level-list" class="level-list"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-overlay is-hidden" id="lesson-modal" role="dialog" aria-modal="true" aria-labelledby="lesson-modal-title">
+    <div class="modal-card">
+      <button id="close-lesson-modal" class="modal-close" type="button" aria-label="Close popup">X</button>
+      <div id="lesson-modal-body"></div>
+    </div>
+  </div>
+
+  <button id="tutorial-reopen" class="tutorial-fab" type="button" aria-label="Open the tutorial">i</button>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
