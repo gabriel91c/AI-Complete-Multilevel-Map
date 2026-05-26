@@ -16,10 +16,4 @@ Static pixel-art world map built with vanilla `HTML`, `CSS`, and `JavaScript`.
 - `data.js` stores level positions, text, and sprite paths.
 - `script.js` handles rendering, selection, and movement animation.
 
-## Run locally
 
-```powershell
-python -m http.server 4173
-```
-
-Then open [http://127.0.0.1:4173](http://127.0.0.1:4173).
